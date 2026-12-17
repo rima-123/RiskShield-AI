@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 241 245 249; --panel: 255 255 255; --card: 255 255 255; --line: 226 232 240; --fg: 15 23 42; --muted: 100 116 139;
+}
+.dark {
+  --bg: 6 11 24; --panel: 10 17 34; --card: 14 23 44; --line: 30 41 59; --fg: 226 232 240; --muted: 148 163 184;
+}
+html, body, #root { height: 100%; }
+body { @apply bg-bg text-fg font-sans antialiased; font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--line)) transparent; }
+.dark body { background-image: radial-gradient(1200px 500px at 85% -10%, rgb(37 99 235 / .14), transparent 60%), radial-gradient(900px 400px at -5% 110%, rgb(34 211 238 / .07), transparent 60%); background-attachment: fixed; }
+:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; border-radius: 6px; }
+.tabular { font-variant-numeric: tabular-nums; }
+.recharts-text { fill: rgb(var(--muted)); font-size: 11px; }
+.recharts-cartesian-grid line { stroke: rgb(var(--line)); }
+.recharts-tooltip-wrapper { outline: none; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

@@ -1,0 +1,160 @@
+{
+  "config": {
+    "seed": 42,
+    "anchor": "2026-01-31T23:59:00",
+    "total_transactions": 9090,
+    "anomalies_total": 393,
+    "split": {
+      "train": 4545,
+      "validation": 1818,
+      "test": 2727
+    },
+    "test_positives": 171,
+    "test_negatives": 2556,
+    "ml_threshold_chosen_on_validation": 73.5,
+    "train_until": "2025-12-17T14:12:25",
+    "test_from": "2026-01-03T20:06:52"
+  },
+  "systems": [
+    {
+      "name": "Static rule baseline",
+      "threshold": "amount > 3x typical OR >= $5,000",
+      "precision": 0.468,
+      "recall": 0.52,
+      "f1": 0.493,
+      "fpr": 0.04,
+      "tp": 89,
+      "fp": 101,
+      "tn": 2455,
+      "fn": 82,
+      "flagged": 190,
+      "f1_ci95": [
+        0.432,
+        0.551
+      ],
+      "roc_auc": 0.74,
+      "pr_auc": 0.274,
+      "auc_note": "AUC of a binary decision (single operating point)"
+    },
+    {
+      "name": "Isolation Forest only",
+      "threshold": "ML score >= 73.5 (chosen on validation)",
+      "precision": 0.941,
+      "recall": 0.655,
+      "f1": 0.772,
+      "fpr": 0.003,
+      "tp": 112,
+      "fp": 7,
+      "tn": 2549,
+      "fn": 59,
+      "flagged": 119,
+      "f1_ci95": [
+        0.719,
+        0.826
+      ],
+      "roc_auc": 0.975,
+      "pr_auc": 0.865,
+      "auc_note": "AUC of the continuous score"
+    },
+    {
+      "name": "Rules only (transparent)",
+      "threshold": "rule points >= 30",
+      "precision": 0.859,
+      "recall": 0.462,
+      "f1": 0.601,
+      "fpr": 0.005,
+      "tp": 79,
+      "fp": 13,
+      "tn": 2543,
+      "fn": 92,
+      "flagged": 92,
+      "f1_ci95": [
+        0.527,
+        0.672
+      ],
+      "roc_auc": 0.957,
+      "pr_auc": 0.77,
+      "auc_note": "AUC of the continuous score"
+    },
+    {
+      "name": "Hybrid >= 30 (Medium+)",
+      "threshold": "score >= 30",
+      "precision": 0.814,
+      "recall": 0.743,
+      "f1": 0.777,
+      "fpr": 0.011,
+      "tp": 127,
+      "fp": 29,
+      "tn": 2527,
+      "fn": 44,
+      "flagged": 156,
+      "f1_ci95": [
+        0.727,
+        0.821
+      ],
+      "roc_auc": 0.973,
+      "pr_auc": 0.85,
+      "auc_note": "AUC of the continuous score"
+    },
+    {
+      "name": "Hybrid >= 70 (High only)",
+      "threshold": "score >= 70",
+      "precision": 1.0,
+      "recall": 0.187,
+      "f1": 0.315,
+      "fpr": 0.0,
+      "tp": 32,
+      "fp": 0,
+      "tn": 2556,
+      "fn": 139,
+      "flagged": 32,
+      "f1_ci95": [
+        0.227,
+        0.4
+      ],
+      "roc_auc": 0.973,
+      "pr_auc": 0.85,
+      "auc_note": "AUC of the continuous score"
+    }
+  ],
+  "hybrid_recall_by_anomaly_type_test": {
+    "account_takeover": {
+      "count": 34,
+      "recall_at_30": 1.0,
+      "recall_at_70": 0.471
+    },
+    "international_unusual": {
+      "count": 20,
+      "recall_at_30": 1.0,
+      "recall_at_70": 0.45
+    },
+    "large_transfer": {
+      "count": 19,
+      "recall_at_30": 0.368,
+      "recall_at_70": 0.0
+    },
+    "late_night": {
+      "count": 16,
+      "recall_at_30": 1.0,
+      "recall_at_70": 0.438
+    },
+    "new_beneficiary_large": {
+      "count": 22,
+      "recall_at_30": 0.455,
+      "recall_at_70": 0.0
+    },
+    "rapid_burst": {
+      "count": 60,
+      "recall_at_30": 0.667,
+      "recall_at_70": 0.0
+    }
+  },
+  "limitations": [
+    "Synthetic data: anomalies were injected by the same author who designed the features, so absolute numbers are optimistic versus real fraud.",
+    "A deliberately subtle share of injected anomalies resembles normal behaviour, so recall below 100% is expected and intended.",
+    "Anomalies come in correlated events (bursts, takeover sequences); bootstrap intervals treat rows as independent and are therefore too narrow.",
+    "The Isolation Forest is unsupervised, so it cannot learn real fraud patterns that are not unusual; fraud that looks normal is missed.",
+    "Precision depends strongly on the injected anomaly rate (about 4%); real-world prevalence is usually far lower, which lowers precision.",
+    "Rule weights were set by hand; a small review (z-score gate, ML weight) used the validation split only."
+  ]
+}

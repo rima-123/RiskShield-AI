@@ -1,0 +1,4 @@
+customer_id,amount,timestamp,merchant,location,transaction_type,country,merchant_category,beneficiary
+CUST-0005,45.20,2026-01-31 08:15:00,FreshNest Market,Austin,purchase,United States,groceries,
+CUST-0005,9800,2026-01-31 08:20:00,Bank Transfer,Lagos,transfer,Nigeria,transfer,BEN-NEWX
+CUST-0012,120.00,2026-01-31 09:00:00,Corner Cafe,Boston,purchase,United States,restaurants,

@@ -1,0 +1,7 @@
+.git
+**/node_modules
+frontend/dist
+**/__pycache__
+backend/storage/*
+.env
+docs/screenshots
